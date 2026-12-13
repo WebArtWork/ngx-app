@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Angular packages | Web Art Work</title>
+		<base href="/" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			name="description"
+			content="Live demos and API docs of every @wawjs/ngx-* Angular package from Web Art Work."
+		/>
+		<meta name="author" content="Web Art Work" />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Web Art Work" />
+		<meta property="og:image" content="https://ngx-app.webart.work/logo.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+		<script>
+			(() => {
+				try {
+					document.documentElement.dataset.mode =
+						localStorage.getItem('theme.mode') || 'dark';
+				} catch {
+					document.documentElement.dataset.mode = 'dark';
+				}
+			})();
+		</script>
+	</head>
+	<body>
+		<app-root></app-root>
+	</body>
+</html>

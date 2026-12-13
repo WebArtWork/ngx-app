@@ -1,0 +1,56 @@
+<header class="topbar">
+	<a class="brand" routerLink="/" [attr.aria-label]="translate('Go to home page')">
+		<img ngSrc="logo.png" width="40" height="40" priority alt="ngx-app" />
+	</a>
+
+	<nav class="topbar-nav" [attr.aria-label]="translate('Package navigation')">
+		@for (pkg of packages; track pkg.slug) {
+			<a
+				class="topbar-link"
+				[routerLink]="['/', pkg.slug]"
+				routerLinkActive="topbar-link-active"
+			>
+				{{ pkg.label }}
+			</a>
+		}
+	</nav>
+
+	<div class="topbar-actions">
+		<div
+			class="language-switcher"
+			role="group"
+			[attr.aria-label]="translate('Language switcher')"
+		>
+			<span class="language-label">{{ translate('Language') }}</span>
+
+			@for (language of languages(); track language.code) {
+				<button
+					type="button"
+					class="language-button"
+					[class.language-button-active]="isLanguage(language.code)"
+					[attr.aria-pressed]="isLanguage(language.code)"
+					(click)="setLanguage(language.code)"
+					[attr.aria-label]="switchLanguageLabel(language)"
+					[attr.title]="language.nativeName || language.name"
+				>
+					@if (languageFlag(language); as flag) {
+						<img class="language-flag" [ngSrc]="flag" width="24" height="16" alt="" />
+					}
+					<span class="language-code">{{ language.code.toUpperCase() }}</span>
+				</button>
+			}
+		</div>
+
+		<button
+			type="button"
+			class="theme-toggle"
+			(click)="toggleTheme()"
+			[attr.aria-label]="themeSwitchLabel()"
+			[attr.title]="translate('Toggle dark/light mode')"
+		>
+			<span class="theme-icon" aria-hidden="true">{{
+				themeService.mode() === 'light' ? '☀️' : '🌙'
+			}}</span>
+		</button>
+	</div>
+</header>

@@ -1,0 +1,16 @@
+{
+	"ngx-ace": "22.0.17",
+	"ngx-core": "22.0.17",
+	"ngx-crud": "22.0.17",
+	"ngx-datetime": "22.0.17",
+	"ngx-fabric": "22.0.17",
+	"ngx-form": "22.0.17",
+	"ngx-http": "22.0.17",
+	"ngx-map": "22.0.17",
+	"ngx-rtc": "22.0.17",
+	"ngx-socket": "22.0.17",
+	"ngx-tinymce": "22.0.17",
+	"ngx-translate": "22.0.17",
+	"ngx-translate-firebase": "22.0.17",
+	"ngx-ui": "22.0.17"
+}

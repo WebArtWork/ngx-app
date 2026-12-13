@@ -1,0 +1,31 @@
+<section class="home">
+	<header class="hero">
+		<p class="eyebrow">Web Art Work</p>
+		<h1>Angular packages</h1>
+		<p>
+			Every <code>&#64;wawjs/ngx-*</code> package with a live demo and its API docs. This site
+			is built from the published versions, so it shows what an app gets from npm.
+		</p>
+	</header>
+
+	<ul class="cards">
+		@for (card of cards; track card.slug) {
+			<li class="card">
+				<div class="card-head">
+					<h2>
+						<a [routerLink]="['/', card.slug]">{{ card.name }}</a>
+					</h2>
+					@if (card.version) {
+						<span class="version">{{ card.version }}</span>
+					}
+				</div>
+				<p>{{ card.description }}</p>
+				<div class="links">
+					<a [routerLink]="['/', card.slug]">Demo</a>
+					<a [href]="card.readme" target="_blank" rel="noopener">README</a>
+					<a [href]="card.npm" target="_blank" rel="noopener">npm</a>
+				</div>
+			</li>
+		}
+	</ul>
+</section>
