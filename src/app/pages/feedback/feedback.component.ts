@@ -36,9 +36,10 @@ export class FeedbackPageComponent {
 			items: ['feedbackSessions', 'feedbackMessages', 'isUsed set by the team'],
 		},
 		{
-			title: 'New page ideas',
-			description: 'Chats about pages that do not exist yet, shared by the whole app.',
-			items: ["kind: 'idea'", 'page id <projectId>_new'],
+			title: 'Whole app',
+			description:
+				'The globe button next to close shows the chats about the app as a whole, such as a missing page or an idea that is not about one page.',
+			items: ["kind: 'idea'", 'page id <projectId>_new', "FeedbackService.tab set to 'idea'"],
 		},
 		{
 			title: 'Screenshots and files',

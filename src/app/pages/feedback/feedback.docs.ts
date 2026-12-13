@@ -44,7 +44,8 @@ export const serviceDocs: ServiceDoc[] = [
 			{
 				name: 'NgxFeedbackTexts',
 				signature: 'interface NgxFeedbackTexts',
-				description: 'Every visible text of the panel, for translations.',
+				description:
+					'Every visible text of the panel, for translations. Since 22.2.0 `global` (the globe button) and `wholeApp` (its title); `thisPage` and `ideas` are deprecated and no longer shown.',
 				category: 'Configuration',
 				docType: 'Interface',
 				sourceFile: 'feedback.interface.ts',
@@ -102,7 +103,7 @@ provideNgxFeedback({
 		slug: 'feedback-service',
 		name: 'FeedbackService',
 		description:
-			'The state of the panel as signals: open or closed, the current page, its sessions, ideas and messages.',
+			'The state of the panel as signals: open or closed, the current page, its sessions, the whole-app sessions and messages.',
 		summary:
 			'FeedbackService listens for the hotkey and router changes in the browser only, and reads Firestore live while the panel is open. It writes sessions and messages with an anonymous user unless the app passes its own.',
 		highlights: [
@@ -112,6 +113,14 @@ provideNgxFeedback({
 		],
 		availableItems: ['feedback.service.ts'],
 		properties: [
+			{
+				name: 'tab',
+				signature: 'readonly tab: WritableSignal<FeedbackKind>',
+				description:
+					"'page' shows the sessions of this page, 'idea' the sessions about the whole app (the globe button).",
+				category: 'State',
+				sourceFile: 'feedback.service.ts',
+			},
 			{
 				name: 'isOpen',
 				signature: 'readonly isOpen: WritableSignal<boolean>',
@@ -138,7 +147,7 @@ provideNgxFeedback({
 				name: 'page / sessions / ideas / messages',
 				signature: 'Signal<FeedbackPage | null>, Signal<FeedbackSession[]>, ...',
 				description:
-					'The page explanation, the sessions of this page, the new page ideas and the messages of the open session.',
+					'The page explanation, the sessions of this page, the sessions about the whole app (`ideas`) and the messages of the open session.',
 				category: 'State',
 				sourceFile: 'feedback.service.ts',
 			},
@@ -214,7 +223,7 @@ openFeedback() {
 		name: 'FeedbackComponent',
 		description: 'The panel itself: `<ngx-feedback />`, placed once in the root component.',
 		summary:
-			'FeedbackComponent renders the panel while it is open: what the page is for, the sessions of this page, new page ideas and the chat of the open session. It is a named dialog; Escape closes it and focus returns where it was.',
+			'FeedbackComponent renders the panel while it is open: what the page is for, the sessions of this page and the chat of the open session. The globe button next to close switches to the sessions about the whole app. It is a named dialog; Escape closes it and focus returns where it was.',
 		highlights: [
 			'Place it once, next to the router outlet.',
 			'Touch targets are at least 44 px and every control has a label.',
@@ -331,7 +340,7 @@ export class App {}`,
 				name: 'feedbackIdeaPageId',
 				signature: 'feedbackIdeaPageId(projectId: string): string',
 				description:
-					'`<projectId>_new`, the page id of ideas for pages that do not exist yet.',
+					'`<projectId>_new`, the page id of sessions about the whole app (behind the globe button).',
 				category: 'Helpers',
 				sourceFile: 'feedback.utils.ts',
 			},
