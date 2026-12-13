@@ -23,5 +23,7 @@
 	"Switch to dark mode": "Перемкнути на темну тему",
 	"Switch to light mode": "Перемкнути на світлу тему",
 	"Toggle dark/light mode": "Перемкнути темну/світлу тему",
-	"Ukrainian": "Українська"
+	"Ukrainian": "Українська",
+	"Feedback": "Відгук",
+	"Open the feedback panel (Alt+Shift+F)": "Відкрити панель відгуків (Alt+Shift+F)"
 }

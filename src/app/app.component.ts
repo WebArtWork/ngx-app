@@ -3,18 +3,20 @@ import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { MetaService } from '@wawjs/ngx-core';
+import { FeedbackComponent } from '@wawjs/ngx-feedback';
 import { filter } from 'rxjs';
 import { SITE_URL } from './app.config';
 import { TopbarComponent } from './layouts/topbar/topbar.component';
 
 @Component({
 	selector: 'app-root',
-	imports: [RouterOutlet, TopbarComponent],
+	imports: [RouterOutlet, TopbarComponent, FeedbackComponent],
 	template: `
 		<app-topbar />
 		<main class="page-content">
 			<router-outlet />
 		</main>
+		<ngx-feedback />
 	`,
 	styles: `
 		:host {

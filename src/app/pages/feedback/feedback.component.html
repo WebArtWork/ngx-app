@@ -1,0 +1,207 @@
+<section class="landing-shell">
+	<div class="landing-hero">
+		<p class="eyebrow">Angular Feedback Library</p>
+		<h1>ngx-feedback</h1>
+		<p class="summary">
+			Feedback chats on every page of an Angular app. People press a key combination and talk
+			about the page they are on; the developer reads it and decides what to build.
+		</p>
+		<p class="subsummary">
+			Stored in Firestore: the webart-work Firebase project by default, or your own project
+			with the rules the package ships.
+		</p>
+	</div>
+
+	<article class="readme-card">
+		<header class="readme-header">
+			<div>
+				<p class="kicker">landing.ts</p>
+				<h2>Project Overview</h2>
+			</div>
+			<div class="window-actions" aria-hidden="true">
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+		</header>
+
+		<div class="panel-content">
+			<section class="doc-section">
+				<div class="section-heading">
+					<p class="label">Live on this site</p>
+					<h3>The panel is on every page of ngx-app</h3>
+				</div>
+				<p>
+					This is the real panel, not a mock. Press <kbd>Alt</kbd> + <kbd>Shift</kbd> +
+					<kbd>F</kbd> on any page, or use the Feedback button in the top bar. Sessions
+					and messages are stored in the webart-work Firebase project under the ngx-app
+					project, and the Web Art Work team reads them to decide what to change.
+				</p>
+				<p>
+					Sessions and messages are public: write about the site and the packages, never
+					private data.
+				</p>
+				<div class="live-actions">
+					<button type="button" class="open-button" (click)="feedbackService.open()">
+						Open the feedback panel
+					</button>
+				</div>
+			</section>
+
+			<section class="section-grid">
+				<div>
+					<p class="label">Package</p>
+					<h3>ngx-feedback</h3>
+					<p>
+						One provider and one component. The Firebase SDK is loaded only when the
+						panel opens or someone writes.
+					</p>
+				</div>
+				<div>
+					<p class="label">License</p>
+					<h3>MIT</h3>
+					<p>
+						Published as a public package and designed for reuse across multiple apps.
+					</p>
+				</div>
+			</section>
+
+			<section class="doc-section">
+				<div class="section-heading">
+					<p class="label">Installation</p>
+					<h3>Install the package</h3>
+				</div>
+				<div class="code-block">
+					<button
+						type="button"
+						class="copy-button"
+						(click)="copy('install', installCommand)"
+						[attr.aria-label]="
+							copiedKey() === 'install' ? 'Copied' : 'Copy installation command'
+						"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M9 9h10v10H9zM5 5h10v2H7v8H5z" fill="currentColor" />
+						</svg>
+						<span>{{ copiedKey() === 'install' ? 'Copied' : 'Copy' }}</span>
+					</button>
+					<pre
+						class="readme-content"
+					><code><span class="code-prompt">$</span> {{ installCommand }}</code></pre>
+				</div>
+			</section>
+
+			<section class="doc-section">
+				<div class="section-heading">
+					<p class="label">Usage</p>
+					<h3>Bootstrap with <code>provideNgxFeedback()</code></h3>
+				</div>
+				<p>
+					With the default storage, <code>projectId</code> must be a project of the
+					webart-work MCP; its rules reject other ids.
+				</p>
+				<div class="code-block">
+					<button
+						type="button"
+						class="copy-button"
+						(click)="copy('usage', usageCopy)"
+						[attr.aria-label]="
+							copiedKey() === 'usage' ? 'Copied' : 'Copy usage example'
+						"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M9 9h10v10H9zM5 5h10v2H7v8H5z" fill="currentColor" />
+						</svg>
+						<span>{{ copiedKey() === 'usage' ? 'Copied' : 'Copy' }}</span>
+					</button>
+					<pre class="readme-content"><code>{{ usageCopy }}</code></pre>
+				</div>
+			</section>
+
+			<section class="doc-section">
+				<div class="section-heading">
+					<p class="label">Your own Firebase</p>
+					<h3>Store the feedback in your project</h3>
+				</div>
+				<p>
+					Pass the web config of your Firebase project. Then add the package's
+					<code>firestore.rules</code> to your rules, enable Anonymous sign-in, create a
+					<code>feedbackTeam/&#123;uid&#125;</code> document for each team member and read
+					the feedback yourself: the webart-work MCP does not see it.
+				</p>
+				<div class="code-block">
+					<button
+						type="button"
+						class="copy-button"
+						(click)="copy('own', ownFirebaseCopy)"
+						[attr.aria-label]="
+							copiedKey() === 'own' ? 'Copied' : 'Copy own Firebase example'
+						"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M9 9h10v10H9zM5 5h10v2H7v8H5z" fill="currentColor" />
+						</svg>
+						<span>{{ copiedKey() === 'own' ? 'Copied' : 'Copy' }}</span>
+					</button>
+					<pre class="readme-content"><code>{{ ownFirebaseCopy }}</code></pre>
+				</div>
+			</section>
+
+			<section class="doc-section">
+				<div class="section-heading">
+					<p class="label">Your own button</p>
+					<h3>Open the panel from the UI</h3>
+				</div>
+				<p>The hotkey is easy to miss. A button next to your other controls helps.</p>
+				<div class="code-block">
+					<button
+						type="button"
+						class="copy-button"
+						(click)="copy('button', buttonCopy)"
+						[attr.aria-label]="
+							copiedKey() === 'button' ? 'Copied' : 'Copy button example'
+						"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M9 9h10v10H9zM5 5h10v2H7v8H5z" fill="currentColor" />
+						</svg>
+						<span>{{ copiedKey() === 'button' ? 'Copied' : 'Copy' }}</span>
+					</button>
+					<pre class="readme-content"><code>{{ buttonCopy }}</code></pre>
+				</div>
+			</section>
+
+			<section class="doc-section">
+				<div class="section-heading">
+					<p class="label">Features</p>
+					<h3>What the panel shows</h3>
+				</div>
+				<div class="service-list">
+					@for (feature of featureGroups; track feature.title) {
+						<article class="service-item">
+							<h4>{{ feature.title }}</h4>
+							<p>{{ feature.description }}</p>
+							<p>{{ feature.items.join(' | ') }}</p>
+						</article>
+					}
+				</div>
+			</section>
+
+			<section class="doc-section">
+				<div class="section-heading">
+					<p class="label">Reference</p>
+					<h3>Documented feature pages</h3>
+				</div>
+				<p>The pages below cover the public API of the package.</p>
+				<div class="service-list">
+					@for (service of services; track service.slug) {
+						<a class="service-item" [routerLink]="['/feedback/services', service.slug]">
+							<h4>{{ service.name }}</h4>
+							<p>{{ service.description }}</p>
+						</a>
+					}
+				</div>
+			</section>
+		</div>
+	</article>
+</section>

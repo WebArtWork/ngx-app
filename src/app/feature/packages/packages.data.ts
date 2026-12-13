@@ -112,6 +112,14 @@ export const packages: PackageInfo[] = [
 			'Angular TinyMCE package with standalone providers, lazy script loading, form integration, and SSR-safe runtime guards.',
 		docs: () => import('../../pages/tinymce/tinymce.docs').then(m => m.serviceDocs),
 	},
+	{
+		slug: 'feedback',
+		name: 'ngx-feedback',
+		label: 'Feedback',
+		description:
+			'Feedback chats on every page of an Angular app, opened with Alt+Shift+F and stored in Firestore.',
+		docs: () => import('../../pages/feedback/feedback.docs').then(m => m.serviceDocs),
+	},
 ];
 
 /** The installed version of a package, written by tools/package-versions.mjs. */

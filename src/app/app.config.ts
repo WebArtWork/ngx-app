@@ -5,6 +5,7 @@ import { provideNgxCore } from '@wawjs/ngx-core';
 import { provideNgxCrud } from '@wawjs/ngx-crud';
 import { provideNgxDatetime } from '@wawjs/ngx-datetime';
 import { provideNgxFabric } from '@wawjs/ngx-fabric';
+import { provideNgxFeedback } from '@wawjs/ngx-feedback';
 import { provideNgxForm } from '@wawjs/ngx-form';
 import { provideNgxHttp } from '@wawjs/ngx-http';
 import { provideNgxMap } from '@wawjs/ngx-map';
@@ -18,6 +19,9 @@ import { routes } from './app.routes';
 import { createMemoryFirestore } from './feature/translate-firebase/memory-firestore';
 
 export const SITE_URL = 'https://ngx-app.webart.work/';
+
+/** The ngx-app project in the webart-work MCP; feedback from every page is stored under it. */
+export const FEEDBACK_PROJECT_ID = 'rrNq6P8BiS8ENCUQEnXh';
 
 // ngx-translate-firebase needs a Firestore; the demo keeps one in memory so it runs without a project.
 const firestore = createMemoryFirestore({
@@ -61,6 +65,9 @@ export const appConfig: ApplicationConfig = {
 			// Folders that a page loads on its own are listed so the key selector offers them too.
 			folders: ['/i18n/extra/'],
 		}),
+		// The feedback panel of every page: Alt+Shift+F or the Feedback button in the top bar. Stored in the
+		// webart-work Firebase project; the team reads it with the webart-work MCP (list_feedback).
+		provideNgxFeedback({ projectId: FEEDBACK_PROJECT_ID }),
 		provideNgxHttp(),
 		provideNgxCrud(),
 		provideNgxForm(),

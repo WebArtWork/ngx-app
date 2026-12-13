@@ -43,6 +43,16 @@
 
 		<button
 			type="button"
+			class="feedback-button"
+			(click)="feedbackService.open()"
+			[attr.aria-label]="translate('Open the feedback panel (Alt+Shift+F)')"
+			[attr.title]="translate('Open the feedback panel (Alt+Shift+F)')"
+		>
+			{{ translate('Feedback') }}
+		</button>
+
+		<button
+			type="button"
 			class="theme-toggle"
 			(click)="toggleTheme()"
 			[attr.aria-label]="themeSwitchLabel()"

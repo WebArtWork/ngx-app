@@ -160,6 +160,22 @@
 		backdrop-filter 150ms ease;
 	backdrop-filter: blur(8px);
 }
+.feedback-button {
+	min-height: 42px;
+	padding: 0 14px;
+	border: 1px solid var(--panel-border);
+	border-radius: 999px;
+	background: var(--surface-overlay);
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background 150ms ease,
+		border-color 150ms ease;
+}
+
+.feedback-button:hover,
 .theme-toggle:hover {
 	background-color: color-mix(in srgb, var(--accent) 12%, var(--panel-bg));
 	border-color: var(--accent-soft);
@@ -182,6 +198,7 @@
 	}
 
 	.topbar-actions {
+		flex-wrap: wrap;
 		justify-content: space-between;
 	}
 }

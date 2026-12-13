@@ -4,12 +4,12 @@ import { describe, expect, it } from 'vitest';
 import { packageNpm, packageReadme, packages } from './packages.data';
 
 describe('packages', () => {
-	it('lists the 14 @wawjs/ngx-* packages once each', () => {
+	it('lists the 15 @wawjs/ngx-* packages once each', () => {
 		const names = packages.map(pkg => pkg.name);
-		expect(new Set(names).size).toBe(14);
-		expect(names.every(name => name === `ngx-${packages.find(p => p.name === name)!.slug}`)).toBe(
-			true,
-		);
+		expect(new Set(names).size).toBe(15);
+		expect(
+			names.every(name => name === `ngx-${packages.find(p => p.name === name)!.slug}`),
+		).toBe(true);
 	});
 
 	it('has a page folder for every package except translate-firebase', () => {

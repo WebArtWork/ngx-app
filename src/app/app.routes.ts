@@ -9,6 +9,8 @@ const pages: Record<string, Route['loadComponent'] | Route['loadChildren']> = {
 	datetime: () =>
 		import('./pages/datetime/datetime.component').then(m => m.DatetimePageComponent),
 	fabric: () => import('./pages/fabric/fabric.component').then(m => m.FabricPageComponent),
+	feedback: () =>
+		import('./pages/feedback/feedback.component').then(m => m.FeedbackPageComponent),
 	form: () => import('./pages/form/form.component').then(m => m.FormPageComponent),
 	http: () => import('./pages/http/http.component').then(m => m.HttpPageComponent),
 	map: () => import('./pages/map/map.component').then(m => m.MapPageComponent),

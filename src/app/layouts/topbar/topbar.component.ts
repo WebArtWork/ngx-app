@@ -1,6 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { FeedbackService } from '@wawjs/ngx-feedback';
 import { type Language, LanguageService, TranslateService } from '@wawjs/ngx-translate';
 import { ThemeService } from '@wawjs/ngx-ui';
 import { packages } from '../../feature/packages/packages.data';
@@ -18,6 +19,7 @@ export class TopbarComponent {
 	};
 
 	protected readonly themeService = inject(ThemeService);
+	protected readonly feedbackService = inject(FeedbackService);
 	protected readonly languageService = inject(LanguageService);
 	protected readonly translateService = inject(TranslateService);
 	protected readonly packages = packages;

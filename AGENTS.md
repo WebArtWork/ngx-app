@@ -71,6 +71,12 @@ them once the package is fixed and released:
   `MetaService.setLink()` runs only in the browser and prerendered pages would have none.
 - `pages/ui/ui.component.scss`: lets `.wmenubar` wrap; ngx-ui's menubar overflows a 375 px screen.
 
+Feedback: `@wawjs/ngx-feedback` is live on every page (`<ngx-feedback />` in `app.component.ts`, the
+Feedback button in the top bar, `Alt+Shift+F`). It writes real sessions and messages to the webart-work
+Firebase project under the `ngx-app` project of the webart-work MCP (`FEEDBACK_PROJECT_ID` in
+`app.config.ts`); read them with `list_feedback`. Never point it at another project id to test: use
+your own Firebase project for that.
+
 Known gaps: the map page needs the Google Maps JavaScript API script and a key, which the old demo did
 not load either; ngx-http's NetworkService pings `it.webart.work/status`, which blocks cross-origin
 requests from this site.
