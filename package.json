@@ -29,7 +29,7 @@
 		"@wawjs/ngx-crud": "22.0.17",
 		"@wawjs/ngx-datetime": "22.0.17",
 		"@wawjs/ngx-fabric": "22.0.17",
-		"@wawjs/ngx-feedback": "22.1.0",
+		"@wawjs/ngx-feedback": "22.2.0",
 		"@wawjs/ngx-form": "22.0.17",
 		"@wawjs/ngx-http": "22.0.17",
 		"@wawjs/ngx-map": "22.0.17",
