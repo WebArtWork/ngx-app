@@ -40,6 +40,16 @@ export class FeedbackPageComponent {
 			description: 'Chats about pages that do not exist yet, shared by the whole app.',
 			items: ["kind: 'idea'", 'page id <projectId>_new'],
 		},
+		{
+			title: 'Screenshots and files',
+			description:
+				'Point at a part of the page: drag a rectangle or click an element, and the chat gets a screenshot of exactly that part, with its position and CSS selector.',
+			items: [
+				'Up to 5 files of 5 MB',
+				'Cloudflare R2 container ngx-feedback',
+				'upload option for your own storage',
+			],
+		},
 	];
 
 	protected readonly usageCopy = `// app.config.ts
@@ -62,6 +72,8 @@ export class App {}`;
 	protected readonly ownFirebaseCopy = `provideNgxFeedback({
 	projectId: 'shop', // any id you choose
 	firebase: environment.feedbackFirebase, // the web config of your Firebase project
+	// screenshots and files: store them yourself and return the URL
+	upload: async ({ file, name, sessionId }) => myStorage.save(\`feedback/\${sessionId}/\${name}\`, file),
 });`;
 
 	protected readonly buttonCopy = `import { FeedbackService } from '@wawjs/ngx-feedback';

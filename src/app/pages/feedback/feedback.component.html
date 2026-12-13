@@ -33,9 +33,11 @@
 				</div>
 				<p>
 					This is the real panel, not a mock. Press <kbd>Alt</kbd> + <kbd>Shift</kbd> +
-					<kbd>F</kbd> on any page, or use the Feedback button in the top bar. Sessions
-					and messages are stored in the webart-work Firebase project under the ngx-app
-					project, and the Web Art Work team reads them to decide what to change.
+					<kbd>F</kbd> on any page, or use the Feedback button in the top bar. In a chat,
+					the frame button next to the message field lets you point at a part of the page
+					and send a screenshot of it. Sessions and messages are stored in the webart-work
+					Firebase project under the ngx-app project, and the Web Art Work team reads them
+					to decide what to change.
 				</p>
 				<p>
 					Sessions and messages are public: write about the site and the packages, never
@@ -127,7 +129,9 @@
 					Pass the web config of your Firebase project. Then add the package's
 					<code>firestore.rules</code> to your rules, enable Anonymous sign-in, create a
 					<code>feedbackTeam/&#123;uid&#125;</code> document for each team member and read
-					the feedback yourself: the webart-work MCP does not see it.
+					the feedback yourself: the webart-work MCP does not see it. For screenshots and
+					files pass <code>upload</code>: the default upload accepts webart-work sign-ins
+					only.
 				</p>
 				<div class="code-block">
 					<button
