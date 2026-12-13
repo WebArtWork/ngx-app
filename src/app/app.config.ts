@@ -17,7 +17,7 @@ import { provideTheme } from '@wawjs/ngx-ui';
 import { routes } from './app.routes';
 import { createMemoryFirestore } from './feature/translate-firebase/memory-firestore';
 
-const SITE_URL = 'https://ngx-app.webart.work/';
+export const SITE_URL = 'https://ngx-app.webart.work/';
 
 // ngx-translate-firebase needs a Firestore; the demo keeps one in memory so it runs without a project.
 const firestore = createMemoryFirestore({

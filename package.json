@@ -9,7 +9,7 @@
 		"prestart": "npm run versions",
 		"start": "ng serve",
 		"prebuild": "npm run versions",
-		"build": "ng build",
+		"build": "ng build && node tools/seo.mjs",
 		"test": "ng test --watch=false",
 		"format": "prettier --write \"src/**/*.{ts,html,scss,json}\" \"public/**/*.json\" \"tools/**/*.mjs\""
 	},

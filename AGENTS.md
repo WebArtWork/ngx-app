@@ -63,9 +63,20 @@ App ITKP and ngx rules: standalone components, signals, `inject()`, native contr
 CSS variables (`src/styles.scss`); `--c-*` tokens there are mapped for the ngx-ui controls. Tailwind is
 not used yet (the moved pages predate it); new pages may use plain SCSS with the same variables.
 
-Known gaps (2026-12-13): the map page needs the Google Maps JavaScript API script and a key, which the
-old demo did not load either; `ngx-http`'s NetworkService pings `it.webart.work/status`, which blocks
-cross-origin requests from this site.
+Workarounds for package gaps found here (2026-12-13), each with a comment where it lives; remove
+them once the package is fixed and released:
+
+- `app.component.ts`: injects `MetaService` at startup, because ngx-core applies route meta
+  (`applyFromRoutes`) only once the service exists; and writes the canonical link itself, because
+  `MetaService.setLink()` runs only in the browser and prerendered pages would have none.
+- `pages/ui/ui.component.scss`: lets `.wmenubar` wrap; ngx-ui's menubar overflows a 375 px screen.
+
+Known gaps: the map page needs the Google Maps JavaScript API script and a key, which the old demo did
+not load either; ngx-http's NetworkService pings `it.webart.work/status`, which blocks cross-origin
+requests from this site.
+
+`npm run build` also writes `sitemap.xml` and `robots.txt` from the prerendered routes
+(`tools/seo.mjs`).
 
 ## Checks before a commit
 
