@@ -69,6 +69,10 @@ them once the package is fixed and released:
 - `app.component.ts`: injects `MetaService` at startup, because ngx-core applies route meta
   (`applyFromRoutes`) only once the service exists; and writes the canonical link itself, because
   `MetaService.setLink()` runs only in the browser and prerendered pages would have none.
+- `styles.scss` (token block): `--c-text` and `--c-text-strong` are aliases for `@wawjs/ngx-feedback` 22.2.0,
+  which reads them although ngx-ui only defines `--c-text-primary`. Without them its text fell back to dark
+  gray on the dark panel (2026-12-16). Also maps `--c-on-primary`, `--c-danger`, `--ff-base`, `--sp-5`,
+  `--sp-8` and `--shadow-lg`. Remove the two aliases once the package uses `--c-text-primary`.
 - `pages/ui/ui.component.scss`: lets `.wmenubar` wrap; ngx-ui's menubar overflows a 375 px screen.
 
 Feedback: `@wawjs/ngx-feedback` is live on every page (`<ngx-feedback />` in `app.component.ts`, the
@@ -87,7 +91,11 @@ requests from this site.
 ## Checks before a commit
 
 `npm test` (Vitest) and `npm run build` pass; the changed pages are checked in a browser at 375 px and
-at desktop width, with no horizontal scroll. Local preview: `ngx-app` in `../.claude/launch.json`
+at desktop width, with no horizontal scroll, in light and dark mode. Every package widget that draws its
+own surface (the feedback panel, modals, menus) is opened in both modes: text must be readable
+(WCAG AA, 4.5:1). A package that reads a token the app does not define falls back to a light-theme
+color, so grep the package CSS for `var(--` names after each bump and map the missing ones in
+`styles.scss`. Local preview: `ngx-app` in `../.claude/launch.json`
 (port 4345).
 
 ## Deploy
