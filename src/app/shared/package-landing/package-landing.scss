@@ -211,6 +211,11 @@ h2 {
 	margin-top: 22px;
 }
 
+// A grid that follows a doc section needs the same gap as a section that follows a grid.
+.doc-section + .section-grid {
+	margin-top: 22px;
+}
+
 .section-heading {
 	margin-bottom: 14px;
 }
